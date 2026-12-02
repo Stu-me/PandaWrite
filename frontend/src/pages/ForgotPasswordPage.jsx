@@ -30,8 +30,8 @@ function ForgotPasswordPage() {
         <h1 className="text-2xl font-bold mb-3 text-[var(--text-primary)]">Reset your password</h1>
         <p className="text-sm text-[var(--text-secondary)] mb-6">Enter your email and we will send you a reset link.</p>
 
-        {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
-        {message && <p className="text-green-600 text-sm mb-4">{message}</p>}
+        {error && <p role="alert" className="text-red-500 text-sm mb-4">{error}</p>}
+        {message && <p role="status" className="text-green-600 text-sm mb-4">{message}</p>}
 
         <input
           type="email"

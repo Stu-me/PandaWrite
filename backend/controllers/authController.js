@@ -249,8 +249,11 @@ const  forgotPassword = asyncHandler(async(req,res)=>{
         user.resetPasswordExpire = undefined;
 
         await user.save();
-        
-        throw new Error(`Email Failed --${error}`)
+
+        // Keep SMTP credentials and provider details in server logs, not API responses.
+        console.error('Password reset email delivery failed:', error.message);
+        res.status(502);
+        throw new Error('Unable to send the password reset email. Please try again later.');
     }
 
     res.status(200).json({

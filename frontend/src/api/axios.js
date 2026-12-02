@@ -28,7 +28,7 @@ api.interceptors.response.use(
     (response)=>response,  // success  - just return it 
     (error) => {
         // if 401 — token expired — clear storage, redirect to login
-        if(error.response && error.response.status === 401){
+        if(error.response && error.response.status === 401 && !error.config?.skipAuthRedirect){
             localStorage.removeItem('token'); // remove the expired token 
             localStorage.removeItem('user');
             sessionStorage.removeItem('token');

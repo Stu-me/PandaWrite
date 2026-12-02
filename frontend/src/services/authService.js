@@ -11,7 +11,7 @@ export const authService = {
 
   getMe: () => api.get('/api/auth/me'),
 
-  forgotPassword: (email) => api.post('/api/auth/forgotpassword', { email }),
+  forgotPassword: (email) => api.post('/api/auth/forgotpassword', { email }, { skipAuthRedirect: true }),
 
-  resetPassword: (token, password) => api.put(`/api/auth/resetpassword/${token}`, { password }),
+  resetPassword: (token, password) => api.put(`/api/auth/resetpassword/${token}`, { password }, { skipAuthRedirect: true }),
 }
