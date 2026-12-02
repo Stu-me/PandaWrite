@@ -36,8 +36,8 @@ function ResetPasswordPage() {
       <form onSubmit={handleSubmit} className="bg-[var(--bg-card)] p-8 rounded-xl shadow-[var(--shadow-elevated)] w-full max-w-sm border border-[var(--border)]">
         <h1 className="text-2xl font-bold mb-6 text-[var(--text-primary)]">Choose a new password</h1>
 
-        {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
-        {message && <p className="text-green-600 text-sm mb-4">{message}</p>}
+        {error && <p role="alert" className="text-red-500 text-sm mb-4">{error}</p>}
+        {message && <p role="status" className="text-green-600 text-sm mb-4">{message}</p>}
 
         <input
           type="password"
